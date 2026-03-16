@@ -152,7 +152,7 @@ export default function Footer() {
                     </div>
                 </div>
 
-                <a
+                {/* <a
                     href="https://ca-webservices.com"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -164,7 +164,7 @@ export default function Footer() {
                         className="size-12 animate-spin hover:animate-none object-contain"
                     />
                     Created by ca-webservices.com
-                </a>
+                </a> */}
 
             </div>
         </footer>

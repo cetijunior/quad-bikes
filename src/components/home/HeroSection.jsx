@@ -1,68 +1,36 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import heroImage from "/rides/I6.jpg";
-import Lightbox from "yet-another-react-lightbox";
-import "yet-another-react-lightbox/styles.css";
-import Video from "yet-another-react-lightbox/plugins/video";
-import { ChevronRight, ChevronLeft, Camera, Play, Calendar } from "lucide-react";
-
-const imageData = Array.from({ length: 10 }, (_, i) => ({
-    id: `I${i + 1}`,
-    src: `/rides/I${i + 1}.jpg`,
-    alt: `ATV Tour Photo ${i + 1}`
-}));
-
-const videoData = Array.from({ length: 23 }, (_, i) => ({
-    id: `V${i + 1}`,
-    type: "video",
-    poster: `/rides/I${i + 1}.jpg`, // Using images as video thumbnails
-    sources: [
-        {
-            src: `/videos/V${i + 1}.mp4`,
-            type: "video/mp4"
-        }
-    ]
-}));
+import { ChevronRight, Calendar, ArrowRight } from "lucide-react";
+import { FaInstagram, FaTiktok } from "react-icons/fa";
 
 export default function HeroSection() {
-    const [lightboxOpen, setLightboxOpen] = useState(false);
-    const [lightboxIndex, setLightboxIndex] = useState(0);
-    const [contentType, setContentType] = useState("images"); // "images" or "videos"
-    const [isMobile, setIsMobile] = useState(false);
-
-    const imagesTrackRef = useRef(null);
-    const videosTrackRef = useRef(null);
-
-    // Check if mobile based on screen width
     useEffect(() => {
-        const checkIfMobile = () => {
-            setIsMobile(window.innerWidth < 768);
-        };
+        // 1. Process Instagram
+        if (window.instgrm) {
+            window.instgrm.Embeds.process();
+        }
 
-        checkIfMobile();
-        window.addEventListener("resize", checkIfMobile);
+        // 2. Process TikTok
+        const scriptId = "tiktok-embed-script";
+        const existingScript = document.getElementById(scriptId);
 
-        return () => window.removeEventListener("resize", checkIfMobile);
+        if (existingScript) {
+            existingScript.remove(); // Remove old script to force a fresh scan
+        }
+
+        const script = document.createElement("script");
+        script.id = scriptId;
+        script.src = "https://www.tiktok.com/embed.js";
+        script.async = true;
+        document.body.appendChild(script);
     }, []);
 
-    const openImageLightbox = (index) => {
-        setContentType("images");
-        setLightboxIndex(index);
-        setLightboxOpen(true);
-    };
-
-    const openVideoLightbox = (index) => {
-        setContentType("videos");
-        setLightboxIndex(index);
-        setLightboxOpen(true);
-    };
-
-    const scroll = (ref, direction) => {
-        if (ref.current) {
-            const scrollAmount = direction === "left" ? -300 : 300;
-            ref.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
-        }
-    };
+    const EmbedCard = ({ children, color }) => (
+        <div className={`w-full h-full min-h-[550px] bg-gray-900/80 border border-white/10 rounded-3xl p-4 flex flex-col items-center justify-start relative overflow-hidden shadow-2xl transform-gpu transition-all duration-300 hover:border-${color}-500/50 hover:shadow-${color}-500/20`}>
+            {children}
+        </div>
+    );
 
     return (
         <section className="relative bg-black text-white overflow-hidden">
@@ -102,165 +70,66 @@ export default function HeroSection() {
                         </Link>
                     </div>
 
-                    {/* Image Gallery Section */}
+                    {/* Social Media Embeds Section */}
                     <div className="mb-16">
-                        <div className="flex justify-between items-center mb-4 px-2">
-                            <h2 className="text-2xl font-bold text-cyan-400 flex items-center gap-2">
-                                <Camera size={24} className="text-cyan-300" />
-                                <span>Experience The Trails</span>
-                            </h2>
-
-                            {!isMobile && (
-                                <div className="flex gap-2">
-                                    <button
-                                        onClick={() => scroll(imagesTrackRef, "left")}
-                                        className="bg-gray-800/80 hover:bg-cyan-800 p-2 rounded-full transition-colors"
-                                        aria-label="Scroll left"
-                                    >
-                                        <ChevronLeft size={20} />
-                                    </button>
-                                    <button
-                                        onClick={() => scroll(imagesTrackRef, "right")}
-                                        className="bg-gray-800/80 hover:bg-cyan-800 p-2 rounded-full transition-colors"
-                                        aria-label="Scroll right"
-                                    >
-                                        <ChevronRight size={20} />
-                                    </button>
-                                </div>
-                            )}
+                        <div className="flex flex-col md:flex-row justify-between items-center mb-8 px-2 gap-6 md:gap-4">
+                            <div className="text-center md:text-left">
+                                <h2 className="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center md:justify-start gap-3">
+                                    Join the Community
+                                </h2>
+                                <p className="text-gray-300 mt-2 text-lg">See our wildest adventures and latest action directly from the trails.</p>
+                            </div>
+                            
+                            <div className="flex gap-4">
+                                <a href="https://www.instagram.com/motorent_bovilla/" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-gradient-to-br from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white px-5 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-pink-500/25">
+                                    <FaInstagram size={20} />
+                                    <span>Instagram</span>
+                                </a>
+                                <a href="https://www.tiktok.com/@motorent_bovilla" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-gray-900 border border-gray-700 hover:border-[#00f2fe] text-white px-5 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-[#00f2fe]/25">
+                                    <FaTiktok size={20} className="text-[#ff0050]" />
+                                    <span>TikTok</span>
+                                </a>
+                            </div>
                         </div>
 
-                        <div className="relative">
-                            <div
-                                ref={imagesTrackRef}
-                                className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory hide-scrollbar"
-                            >
-                                {imageData.map((image, index) => (
-                                    <div
-                                        key={image.id}
-                                        className="snap-start cursor-pointer group rounded-xl overflow-hidden shadow-lg flex-shrink-0 w-[85vw] sm:w-[300px] h-[350px]"
-                                        onClick={() => openImageLightbox(index)}
-                                    >
-                                        <div className="relative w-full h-full">
-                                            <img
-                                                src={image.src}
-                                                alt={image.alt}
-                                                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 rounded-xl"
-                                            />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center p-4">
-                                                <span className="text-white font-medium">View Full Image</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                            {/* Instagram Embed */}
+                            <EmbedCard color="pink">
+                                <div className="absolute top-4 left-6 z-10 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-pink-500/30">
+                                    <FaInstagram className="text-pink-500" />
+                                    <span className="text-sm font-semibold text-white">Latest Reel</span>
+                                </div>
+                                <div className="w-full pt-12 flex-1">
+                                    <blockquote className="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DPZAkqKjOAU/" data-instgrm-version="14" style={{ width: '100%', margin: 0 }}></blockquote>
+                                </div>
+                            </EmbedCard>
 
-                            </div>
+                            {/* TikTok Embed */}
+                            <EmbedCard color="cyan">
+                                <div className="absolute top-4 left-6 z-10 flex items-center gap-2 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-cyan-500/30">
+                                    <FaTiktok className="text-cyan-400" />
+                                    <span className="text-sm font-semibold text-white">Trending on TikTok</span>
+                                </div>
+                                <div className="w-full pt-12 flex-1">
+                                    <blockquote className="tiktok-embed" cite="https://www.tiktok.com/@motorent_bovilla/video/7528484990670081286" data-video-id="7528484990670081286" style={{ width: '100%' }}>
+                                        <section></section>
+                                    </blockquote>
+                                </div>
+                            </EmbedCard>
+                        </div>
+
+                        <div className="mt-12 flex justify-center">
+                            <Link to="/gallery" className="group">
+                                <button className="bg-transparent border border-cyan-500 hover:bg-cyan-500/10 text-cyan-400 font-semibold px-8 py-3 rounded-full transition-all duration-300 flex items-center gap-2">
+                                    <span>Explore Full Gallery</span>
+                                    <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                                </button>
+                            </Link>
                         </div>
                     </div>
-
-                    {/* Video Gallery Section */}
-                    <div className="mb-12">
-                        <div className="flex justify-between items-center mb-4 px-2">
-                            <h2 className="text-2xl font-bold text-cyan-400 flex items-center gap-2">
-                                <Play size={24} className="text-cyan-300" />
-                                <span>Capture The Action</span>
-                            </h2>
-
-                            {!isMobile && (
-                                <div className="flex gap-2">
-                                    <button
-                                        onClick={() => scroll(videosTrackRef, "left")}
-                                        className="bg-gray-800/80 hover:bg-cyan-800 p-2 rounded-full transition-colors"
-                                        aria-label="Scroll left"
-                                    >
-                                        <ChevronLeft size={20} />
-                                    </button>
-                                    <button
-                                        onClick={() => scroll(videosTrackRef, "right")}
-                                        className="bg-gray-800/80 hover:bg-cyan-800 p-2 rounded-full transition-colors"
-                                        aria-label="Scroll right"
-                                    >
-                                        <ChevronRight size={20} />
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-
-                        <div className="relative">
-                            <div
-                                ref={videosTrackRef}
-                                className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory hide-scrollbar"
-                            >
-                                {videoData.map((video, index) => (
-                                    <div
-                                        key={video.id}
-                                        className="snap-start cursor-pointer group rounded-xl overflow-hidden shadow-xl flex-shrink-0 w-[85vw] sm:w-[300px] h-[350px]"
-                                        onClick={() => openVideoLightbox(index)}
-                                    >
-                                        <div className="relative w-full h-full">
-                                            <video
-                                                src={video.sources[0].src}
-                                                poster={video.poster}
-                                                muted
-                                                loop
-                                                autoPlay
-                                                playsInline
-                                                className="w-full h-full object-cover rounded-xl"
-                                            />
-                                            <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                                <div className="bg-cyan-500/90 rounded-full p-3">
-                                                    <Play size={24} fill="white" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
-
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Subtle scroll animation indicator for mobile */}
-                    {isMobile && (
-                        <div className="flex justify-center mb-4">
-                            <div className="text-center">
-                                <span className="text-sm text-gray-400">Swipe to explore</span>
-                                <div className="animate-bounce mt-2 w-6 h-10 border-2 border-gray-400 rounded-full flex justify-center pt-2 mx-auto">
-                                    <div className="w-1 h-2 bg-cyan-400 rounded-full" />
-                                </div>
-                            </div>
-                        </div>
-                    )}
                 </div>
             </div>
 
-            {/* Lightbox for full-screen viewing */}
-            <Lightbox
-                open={lightboxOpen}
-                close={() => setLightboxOpen(false)}
-                index={lightboxIndex}
-                slides={contentType === "images" ? imageData : videoData}
-                plugins={[Video]}
-                controller={{ closeOnBackdropClick: true }}
-            />
-
-            {/* Custom CSS for hiding scrollbars but allowing scroll */}
-            <style jsx>{`
-        .hide-scrollbar::-webkit-scrollbar {
-          display: none;
-        }
-        .hide-scrollbar {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-        @keyframes fade-in {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-          animation: fade-in 0.8s ease-out forwards;
-        }
-      `}</style>
         </section>
     );
 }

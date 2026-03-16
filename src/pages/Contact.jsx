@@ -10,7 +10,6 @@ import {
     FaMotorcycle
 } from "react-icons/fa";
 import { ArrowUpRight, Compass, MapPin, MessageCircle, Phone } from "lucide-react";
-import { Navigation } from "yet-another-react-lightbox";
 
 const fadeInUp = {
     hidden: { opacity: 0, y: 50 },
