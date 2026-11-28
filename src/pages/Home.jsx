@@ -6,7 +6,7 @@ import Reveal, { ImageReveal } from "../components/Reveal.jsx";
 import SplitWords from "../components/SplitWords.jsx";
 import WaButton from "../components/WaButton.jsx";
 import InquiryForm from "../components/InquiryForm.jsx";
-import useScrollProgress, { prefersReducedMotion, useReducedMotion } from "../components/useScrollProgress.js";
+import useScrollProgress, { prefersReducedMotion, supportsScrollTimeline, useRichMotion } from "../components/useScrollProgress.js";
 import { InstagramIcon, TikTokIcon } from "../components/Icons.jsx";
 import { BUSINESS, ESSENTIALS, RIDES } from "../site.js";
 
@@ -72,12 +72,28 @@ function Hero() {
     };
   }, []);
 
-  // Gentle parallax + fade on the way out.
-  useScrollProgress(ref, (p) => {
-    if (!bgRef.current || prefersReducedMotion()) return;
-    const k = Math.max(0, (p - 0.5) * 2); // only once the hero starts leaving
-    bgRef.current.style.transform = `translate3d(0, ${k * 18}%, 0)`;
-  });
+  // Pause the continuous headline sweep while the hero is out of view.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => el.classList.toggle("is-offscreen", !e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Gentle parallax on the way out (desktop only: on touch devices a JS-driven
+  // transform lags behind native scrolling and reads as judder).
+  const rich = useRichMotion();
+  useScrollProgress(
+    ref,
+    (p) => {
+      if (!bgRef.current) return;
+      const k = Math.max(0, (p - 0.5) * 2); // only once the hero starts leaving
+      bgRef.current.style.transform = `translate3d(0, ${(k * 18).toFixed(2)}%, 0)`;
+    },
+    "through",
+    rich,
+  );
 
   return (
     <section
@@ -85,7 +101,7 @@ function Hero() {
       className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink"
       style={{ "--mx": "50%", "--my": "40%", "--spot": "0" }}
     >
-      <div ref={bgRef} className="absolute inset-0 -z-10 will-change-transform">
+      <div ref={bgRef} className="absolute inset-0 -z-10 pin:will-change-transform">
         {/* Base: graded down */}
         <div className="kenburns absolute inset-0">
           <Picture
@@ -100,7 +116,7 @@ function Hero() {
         {/* Flashlight: full colour */}
         <div
           aria-hidden="true"
-          className="spotlight kenburns absolute inset-0 transition-opacity duration-700"
+          className="spotlight kenburns absolute inset-0 hidden transition-opacity duration-700 pointer-fine:block"
           style={{
             opacity: "var(--spot)",
             WebkitMaskImage: "radial-gradient(280px 280px at var(--mx) var(--my), #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 75%)",
@@ -209,11 +225,17 @@ function Statement() {
   });
   const total = words.length;
 
-  // Words light up as the paragraph scrolls through the viewport.
+  // Words light up as the paragraph scrolls through the viewport. The value only
+  // changes once per word (a short CSS fade does the rest), so the paragraph
+  // repaints ~40 times in total instead of on every scroll frame.
+  const lit = useRef(-1);
   useScrollProgress(ref, (p) => {
     if (!ref.current) return;
     const t = prefersReducedMotion() ? 1 : Math.min(1, Math.max(0, (p - 0.18) / 0.42));
-    ref.current.style.setProperty("--lit", (t * (total + 2)).toFixed(2));
+    const n = Math.round(t * (total + 1));
+    if (n === lit.current) return;
+    lit.current = n;
+    ref.current.style.setProperty("--lit", n);
   });
 
   return (
@@ -225,13 +247,13 @@ function Statement() {
             item.img ? (
               <span
                 key={i}
-                className="relative mx-[0.12em] inline-block h-[0.82em] w-[1.9em] translate-y-[0.08em] overflow-hidden rounded-full align-baseline"
+                className="relative mx-[0.12em] inline-block h-[0.82em] w-[1.9em] translate-y-[0.08em] overflow-hidden rounded-full align-baseline transition-opacity duration-500"
                 style={{ opacity: `clamp(0.15, calc(var(--lit) - ${i}), 1)` }}
               >
                 <Picture name={item.img} alt="" sizes="200px" className="absolute inset-0" imgClassName="h-full w-full object-cover" />
               </span>
             ) : (
-              <span key={i} style={{ opacity: `clamp(0.15, calc(var(--lit) - ${i}), 1)` }}>
+              <span key={i} className="transition-opacity duration-500" style={{ opacity: `clamp(0.15, calc(var(--lit) - ${i}), 1)` }}>
                 {item.w}{" "}
               </span>
             ),
@@ -268,46 +290,58 @@ const ROUTE = [
   { img: "convoy-ridge", n: "05", title: "Ride home", text: "Dust on the boots, a camera roll full of turquoise." },
 ];
 
+/**
+ * Desktop (mouse + wide screen): the section pins and the cards slide sideways
+ * as you scroll. Where the browser supports scroll-driven CSS animations the
+ * motion runs on the compositor (perfectly in sync with scrolling); other
+ * desktop browsers get a lightweight JS fallback.
+ * Touch devices: a native swipe carousel with snap points, no scroll hijacking.
+ */
 function RouteScroller() {
   const ref = useRef(null);
   const trackRef = useRef(null);
   const barRef = useRef(null);
-  const pinned = !useReducedMotion();
+  const rich = useRichMotion();
+  const jsFallback = rich && !supportsScrollTimeline();
 
   useScrollProgress(
     ref,
     (p) => {
       const track = trackRef.current;
-      if (!track || !pinned) return;
-      const max = track.scrollWidth - window.innerWidth;
-      track.style.transform = `translate3d(${-p * max}px, 0, 0)`;
-      if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
+      if (!track) return;
+      const max = track.scrollWidth - track.parentElement.clientWidth;
+      track.style.transform = `translate3d(${(-p * max).toFixed(1)}px, 0, 0)`;
+      if (barRef.current) barRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
     },
     "pin",
+    jsFallback,
   );
 
   return (
-    <section ref={ref} className="relative bg-ink" style={{ height: pinned ? `${ROUTE.length * 85 + 60}vh` : "auto" }} aria-label="How a ride goes">
-      <div className={`${pinned ? "sticky top-0 h-[100svh]" : ""} flex flex-col justify-center overflow-hidden py-16`}>
+    <section ref={ref} className="route relative bg-ink pin:h-[var(--route-h)]" style={{ "--route-h": `${ROUTE.length * 85 + 60}vh` }} aria-label="How a ride goes">
+      <div className="route-stage flex flex-col justify-center py-20 pin:sticky pin:top-0 pin:h-[100svh] pin:overflow-hidden pin:py-16">
         <div className="mx-auto mb-10 flex w-full max-w-[1400px] items-end justify-between gap-6 px-5 md:px-10">
           <SplitWords parts={["The", { text: "route", serif: true }]} className="display text-[clamp(2.6rem,7vw,6rem)]" />
           <p className="hidden max-w-xs text-sm text-cream/55 md:block">How a typical ride unfolds, from the briefing to the last switchback.</p>
+          <p className="flex items-center gap-2 pb-2 text-xs uppercase tracking-[0.2em] text-cream/45 pin:hidden md:hidden" aria-hidden="true">
+            Swipe <ArrowRight className="size-3.5" />
+          </p>
         </div>
 
-        <div className={pinned ? "" : "overflow-x-auto pb-6"}>
-          <ol ref={trackRef} className="flex w-max gap-5 px-5 will-change-transform md:gap-8 md:px-10">
+        <div className="route-viewport snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-px-5 pb-2 [scrollbar-width:none] md:scroll-px-10 [&::-webkit-scrollbar]:hidden pin:snap-none pin:overflow-visible pin:pb-0">
+          <ol ref={trackRef} className="route-track flex w-max gap-4 px-5 md:gap-8 md:px-10 pin:will-change-transform">
             {ROUTE.map((s) => (
-              <li key={s.n} className="group relative h-[62svh] w-[78vw] shrink-0 overflow-hidden rounded-[28px] sm:w-[52vw] lg:w-[36vw]">
-                <Picture name={s.img} sizes="(min-width:1024px) 36vw, (min-width:640px) 52vw, 78vw" className="absolute inset-0" imgClassName="h-full w-full object-cover transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] group-hover:scale-105" />
+              <li key={s.n} className="group relative h-[min(62svh,560px)] w-[80vw] shrink-0 snap-start overflow-hidden rounded-[28px] sm:w-[52vw] lg:w-[36vw] pin:h-[62svh] pin:max-h-none">
+                <Picture name={s.img} sizes="(min-width:1024px) 36vw, (min-width:640px) 52vw, 80vw" className="absolute inset-0" imgClassName="h-full w-full object-cover transition-transform duration-[1.6s] ease-[var(--ease-out-expo)] group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
                   <span className="eyebrow text-accent">{s.n}</span>
-                  <h3 className="display mt-3 text-[clamp(1.8rem,3vw,2.8rem)]">{s.title}</h3>
+                  <h3 className="display mt-3 text-[clamp(1.7rem,3vw,2.8rem)]">{s.title}</h3>
                   <p className="mt-3 max-w-sm text-cream/70">{s.text}</p>
                 </div>
               </li>
             ))}
-            <li className="flex h-[62svh] w-[78vw] shrink-0 flex-col justify-between rounded-[28px] border border-cream/15 p-8 sm:w-[52vw] lg:w-[28vw]">
+            <li className="flex h-[min(62svh,560px)] w-[80vw] shrink-0 snap-start flex-col justify-between rounded-[28px] border border-cream/15 p-8 sm:w-[52vw] lg:w-[28vw] pin:h-[62svh]">
               <span className="eyebrow text-cream/45">Your turn</span>
               <div>
                 <p className="display text-[clamp(2rem,3.4vw,3.2rem)]">
@@ -321,13 +355,11 @@ function RouteScroller() {
           </ol>
         </div>
 
-        {pinned && (
-          <div className="mx-auto mt-10 w-full max-w-[1400px] px-5 md:px-10">
-            <div className="h-px w-full bg-cream/15">
-              <div ref={barRef} className="h-px origin-left scale-x-0 bg-accent" />
-            </div>
+        <div className="mx-auto mt-10 hidden w-full max-w-[1400px] px-5 md:px-10 pin:block">
+          <div className="h-px w-full bg-cream/15">
+            <div ref={barRef} className="route-bar h-px origin-left scale-x-0 bg-accent" />
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
@@ -432,13 +464,20 @@ function Essentials() {
 function QuoteBand() {
   const ref = useRef(null);
   const imgRef = useRef(null);
-  useScrollProgress(ref, (p) => {
-    if (!imgRef.current || prefersReducedMotion()) return;
-    imgRef.current.style.transform = `translate3d(0, ${(p - 0.5) * -22}%, 0) scale(1.25)`;
-  });
+  const rich = useRichMotion();
+  useScrollProgress(
+    ref,
+    (p) => {
+      if (!imgRef.current) return;
+      // `scale` (1.25) comes from the pin:scale-125 class and composes with this translate.
+      imgRef.current.style.transform = `translate3d(0, ${((p - 0.5) * -22).toFixed(2)}%, 0)`;
+    },
+    "through",
+    rich,
+  );
   return (
     <section ref={ref} className="grain relative isolate flex min-h-[90svh] items-center overflow-hidden">
-      <div ref={imgRef} className="absolute inset-0 -z-10 will-change-transform" style={{ transform: "scale(1.25)" }}>
+      <div ref={imgRef} className="absolute inset-0 -z-10 pin:scale-125 pin:will-change-transform">
         <Picture name="convoy-wide" sizes="100vw" className="block h-full w-full" imgClassName="h-full w-full object-cover" />
       </div>
       <div className="absolute inset-0 -z-10 bg-ink/55" />
@@ -446,7 +485,7 @@ function QuoteBand() {
         <SplitWords
           as="p"
           parts={["Adrenaline,", "views,", "\n", "and", { text: "mud", serif: true }, "included."]}
-          className="display text-[clamp(2.6rem,9vw,8.5rem)]"
+          className="display text-[clamp(2rem,9vw,8.5rem)]"
         />
       </div>
     </section>

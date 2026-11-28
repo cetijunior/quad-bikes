@@ -47,6 +47,16 @@ npm run lint
 | `scripts/prerender.mjs` | Writes `dist/<route>.html`, `404.html`, `sitemap.xml`, `robots.txt`. |
 | `public/_headers` | Cache and security headers for Cloudflare. |
 
+## Motion & performance rules
+
+1. Scroll-linked effects subscribe to the single loop in `src/components/useScrollProgress.js` (`useScrollProgress` / `onScrollFrame`). Do not add `scroll` listeners or call `getBoundingClientRect` per frame.
+2. Pinned and parallax effects only run on desktop pointer devices: the `pin:` Tailwind variant in CSS and `useRichMotion()` in JS share the same media query. Touch devices get native scrolling.
+3. Prefer CSS scroll timelines (`animation-timeline`) for scroll-driven motion, with a JS fallback.
+4. Avoid continuous animations that repaint (`background-position`, `filter: blur()`, blend modes); pause them off-screen and keep them off on touch devices.
+5. Nothing fixed-position may extend past the viewport (iOS turns it into sideways scrolling).
+
+See [CHANGELOG.md](CHANGELOG.md) for history.
+
 ## Adding or replacing a photo
 
 1. Put the original in `assets/originals/rides/`.

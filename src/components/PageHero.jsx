@@ -14,7 +14,7 @@ export default function PageHero({ eyebrow, parts, intro, image, position, child
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/55 via-transparent to-ink" />
       <div className="relative z-10 mx-auto w-full max-w-[1400px] px-5 pb-16 pt-40 md:px-10 md:pb-24">
         <Reveal as="p" className="eyebrow mb-6 text-cream/60">{eyebrow}</Reveal>
-        <SplitWords as="h1" delay={120} parts={parts} className="display text-[clamp(3rem,10vw,9rem)]" />
+        <SplitWords as="h1" delay={120} parts={parts} className="display text-[clamp(2.5rem,10vw,9rem)]" />
         {intro && (
           <Reveal delay={500} as="p" className="mt-8 max-w-xl text-lg leading-relaxed text-cream/70">
             {intro}

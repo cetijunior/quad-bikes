@@ -2,6 +2,11 @@
 @import "@fontsource/instrument-serif/latin-400-italic.css";
 @import "tailwindcss";
 
+/* Desktop with a mouse/trackpad and motion allowed. Pinned/parallax effects
+   only run here; touch devices get native scrolling. Mirrors RICH_MOTION in
+   src/components/useScrollProgress.js. */
+@custom-variant pin (@media (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference));
+
 /* ------------------------------------------------------------------ tokens */
 @theme {
   --color-ink: #081110;        /* near-black, faintly lake-tinted */
@@ -23,6 +28,9 @@
 /* -------------------------------------------------------------------- base */
 @layer base {
   html {
+    /* No sideways panning/rubber-banding on mobile, whatever overflows. */
+    overflow-x: clip;
+    overscroll-behavior-x: none;
     background: var(--color-ink);
     color: var(--color-cream);
     -webkit-font-smoothing: antialiased;
@@ -89,6 +97,17 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.2s steps(6) infinite;
 }
+/* Touch devices: static grain, no blend mode. An animated blend-mode layer the
+   size of the section forces the GPU to re-composite everything under it on
+   every frame, which is what made iOS drop frames. */
+@media (pointer: coarse), (max-width: 1023px) {
+  .grain::after {
+    inset: 0;
+    animation: none;
+    mix-blend-mode: normal;
+    opacity: 0.06;
+  }
+}
 @keyframes grain {
   0% { transform: translate(0, 0); }
   20% { transform: translate(-3%, 2%); }
@@ -104,10 +123,15 @@
   width: 70vmax;
   height: 70vmax;
   border-radius: 50%;
-  background: radial-gradient(circle at center, rgb(60 196 189 / 0.18), transparent 62%);
-  filter: blur(40px);
+  /* Soft by construction: no blur() filter, which is very costly to animate. */
+  background: radial-gradient(circle at center, rgb(60 196 189 / 0.16), rgb(60 196 189 / 0.05) 38%, transparent 64%);
   animation: aurora 22s ease-in-out infinite alternate;
   pointer-events: none;
+}
+@media (pointer: coarse), (max-width: 1023px) {
+  .aurora {
+    animation: none;
+  }
 }
 @keyframes aurora {
   0% { transform: translate(-10%, -6%) rotate(0deg) scale(1); }
@@ -129,6 +153,17 @@
   0% { background-position: 130% 0; }
   100% { background-position: -30% 0; }
 }
+/* The sweep repaints the text every frame (background-clip: text can't be
+   composited), so: pause it whenever its section is off-screen, and on touch
+   devices let it run twice and stop. */
+.is-offscreen .sheen {
+  animation-play-state: paused;
+}
+@media (pointer: coarse), (max-width: 1023px) {
+  .sheen {
+    animation-iteration-count: 2;
+  }
+}
 
 /* ---------------------------------------------------------------- reveals */
 /* Content is visible without JS; the html.js class (set inline in <head>) opts into animation. */
@@ -146,6 +181,13 @@
   opacity: 1;
   transform: none;
   filter: none;
+}
+/* Animating blur() repaints every frame; on phones a fade + rise is enough. */
+@media (pointer: coarse), (max-width: 1023px) {
+  .js .reveal {
+    filter: none;
+    transition-property: opacity, transform;
+  }
 }
 
 /* Word-mask headline reveal */
@@ -182,6 +224,47 @@
 }
 .js .img-reveal.is-in img {
   transform: scale(1);
+}
+
+/* Route section (desktop): cards slide sideways, driven by the scroll position
+   on the compositor where supported. Others use the JS fallback in Home.jsx. */
+@keyframes route-track {
+  to { transform: translate3d(calc(-100% + 100cqw), 0, 0); }
+}
+@keyframes route-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: view()) {
+  @media (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .route {
+      view-timeline: --route block;
+      /* default "auto" inset would inherit html's scroll-padding-top */
+      view-timeline-inset: 0px;
+    }
+    .route-stage {
+      container-type: inline-size;
+    }
+    .route-track,
+    .route-bar {
+      animation: route-track linear both;
+      animation-timeline: --route;
+      animation-range: contain 0% contain 100%;
+    }
+    .route-bar {
+      animation-name: route-bar;
+    }
+  }
+}
+
+/* WhatsApp button pulse. box-shadow, unlike a scaled element, never adds
+   scrollable width, so it can't cause sideways jitter on iOS. */
+@keyframes wa-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(31 176 238 / 0.55), 0 12px 40px -8px rgb(31 176 238 / 0.65); }
+  70%, 100% { box-shadow: 0 0 0 16px rgb(31 176 238 / 0), 0 12px 40px -8px rgb(31 176 238 / 0.65); }
+}
+.wa-pulse {
+  animation: wa-pulse 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 /* Hero Ken Burns */

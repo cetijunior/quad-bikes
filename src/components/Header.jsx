@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router";
 import { Menu, X } from "lucide-react";
+import { onScrollFrame } from "./useScrollProgress.js";
 import { BUSINESS, NAV, whatsappLink } from "../site.js";
 import Logo from "./Logo.jsx";
 import WaButton from "./WaButton.jsx";
@@ -14,12 +15,7 @@ export default function Header() {
   const open = openOn === pathname;
   const setOpen = (v) => setOpenOn((typeof v === "function" ? v(open) : v) ? pathname : null);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useEffect(() => onScrollFrame((y) => setScrolled(y > 40)), []);
 
   // Lock page scroll while the menu is open; Esc closes it.
   useEffect(() => {
@@ -90,8 +86,10 @@ export default function Header() {
       {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`grain fixed inset-0 z-40 overflow-hidden bg-ink transition-[clip-path] duration-700 ease-[var(--ease-out-expo)] lg:hidden ${
-          open ? "[clip-path:circle(150%_at_calc(100%-3rem)_2.5rem)]" : "pointer-events-none [clip-path:circle(0%_at_calc(100%-3rem)_2.5rem)]"
+        className={`grain fixed inset-0 z-40 overflow-hidden bg-ink transition-[clip-path,visibility] duration-700 ease-[var(--ease-out-expo)] lg:hidden ${
+          open
+            ? "visible [clip-path:circle(150%_at_calc(100%-3rem)_2.5rem)]"
+            : "pointer-events-none invisible [clip-path:circle(0%_at_calc(100%-3rem)_2.5rem)]"
         }`}
         aria-hidden={!open}
         inert={!open}
