@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers (static assets). Deploy with: npm run deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "motorent-bovilla",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Every route is pre-rendered to its own index.html; unknown URLs get dist/404.html.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

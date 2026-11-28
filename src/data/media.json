@@ -1,0 +1,353 @@
+{
+  "quad-gorge-blue-sky": {
+    "w": 3024,
+    "h": 4032,
+    "ratio": 1.333,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Orange-framed ATV parked above the Bovilla gorge under a blue sky",
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBQCdASoYACAAPu1cq02ppKQiMBgMATAdiUAVHoGDw3SS+8iRcMFJ0ckix3ZrYt9nYAD8UwjD8Lja/JpEVsEq9XwH5iMNGrEoM89zFpQFr2DSiq1doDMFPAiIaIZjlQ9Njkl7nrMBS/bK9WqaslmNzZibH4lY7qAAAA=="
+  },
+  "quads-flags-lake": {
+    "w": 3024,
+    "h": 4032,
+    "ratio": 1.333,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Two quads with Moto Rent flags at a viewpoint over the turquoise Bovilla Reservoir",
+    "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBQCdASoYACAAPu1kq04ppaQiKA1RMB2JaACsMy/GyVN5+BAqX1y+XIukdyhafffLYaOgAP65oBUTs0nJQ0L7EnH9H+pPZe3V31/16h2pQtZzOAnrzQnh5kctiQG1G6dbwcevoZlpwlyiRepk8aU2OguqCvjSRN9Gdqn+HNJuHhskmbzRjvCg0mZJ/7lo1wAAAA=="
+  },
+  "convoy-mountain": {
+    "w": 3024,
+    "h": 4032,
+    "ratio": 1.333,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Three riders lined up on their quads below the Bovilla mountain ridge",
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBQCdASoYACAAPu1oqk+ppiOiKA1RMB2JYwCuT2QGwwc/KfH0SKE38lUZBIU1i/jLLmOAAP7x8yVsoLIf6dr0aefMvGFLTnZ8p1kqhOZqf43wuDUnNf10F3LJFVxGw4SBU/AR6+G/ngyBb4t/n6DuTOk9ZpQeaQAAAA=="
+  },
+  "quads-viewpoint-lake": {
+    "w": 3024,
+    "h": 4032,
+    "ratio": 1.333,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Quads parked on a rocky lookout with the reservoir below",
+    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBQCdASoYACAAPu1krVAppSQisBgIATAdiWQAsOw0a1P6vjCx5cC2WzZjM29iqw1iHuQA/p5zgu5yBZwr5nKPCP9RPYRiBn2rdN1VTzs8jil0FnX4AI5T15PHAjkC6vz75HldK+TResIMZwPiFgOk7bGEIcDNmHQB8Bf/MbfFS0QLQ3l6p+pATAyAAA=="
+  },
+  "quad-front-lake": {
+    "w": 3024,
+    "h": 4032,
+    "ratio": 1.333,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Front view of an orange-framed quad with two helmets, lake in the background",
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQBQCdASoYACAAPu1mrE8ppaQiKA1RMB2JQBadB/axJnf57hVF3q79wdQtvVwGTRkDggAA/usRYvxq2OKmMecil/awwu/gTdiAnB8XL3H0Jqmiow8OpAOKz6AIOTmQLVx8gCnsIAQ9uAaBb1QiyVZVlq+aDPyrlqAjIAAA"
+  },
+  "convoy-ridge": {
+    "w": 3024,
+    "h": 4032,
+    "ratio": 1.333,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Group of riders on quads in front of the limestone peak",
+    "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACwBQCdASoYACAAPu1cq04ppKQiMBgMATAdiUATpnFBEz4Mb2I4wkoflzwmE4P2iN3CP7vbiAAA/vHzKBzROcbQ7RywRoSdmEUtVNXngLqbMg5f2lLSwinS5zrG124wGZfcKbB7YQqwC9gaun7y/zsGIihKYBjq5gLtLcAA"
+  },
+  "quad-lake-overlook": {
+    "w": 3024,
+    "h": 4032,
+    "ratio": 1.333,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Quad with helmets on the seat overlooking the Bovilla Reservoir",
+    "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBQCdASoYACAAPu1mqE2ppaQiMBgMATAdiUAW9wYhyOccle2cc9DXJuI9mZtfp/TR4AD+VGcZbTAKItZjl4jZu/ysd0WpGTtIi57m/2mtnh0Iq5aFnkwsz39sbxvgTLKGrqI3HDFc6E7ue8GjQoMvtnm71VVg3XAAAA=="
+  },
+  "rider-child-lakeside": {
+    "w": 3024,
+    "h": 4032,
+    "ratio": 1.333,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Adult and child on a quad at the edge of the turquoise lake",
+    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwBACdASoYACAAPu1qrVCppaQiqAqpMB2JQBdgDSv2wEz2ilgoUSPkQPkDrR+AAP7zgEF2ikn1YPPG52TtdjpPv9bwT/zJ7rU1Y0iNklTKaUlKQGd80BiNEUUhiSEF8dCd2/c4VXBadjEAAAA="
+  },
+  "rider-green-quad": {
+    "w": 3024,
+    "h": 4032,
+    "ratio": 1.333,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Rider in a helmet on a lime-green quad on a grassy trail",
+    "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACQBQCdASoYACAAPu1mrU+ppSQiMBgIATAdiUAVgAaSMF58sywsEhkbUOlC2dPLCOZnT1uLgAD+6rpXRIM8KmaHNninHjxIe+CcgDm2YPGIL7oZT96Zwu/JXBb2zI3Eg7iD2R5RSfImQWnE/KquYomlzgImm3Qdu7aeoV+UsKsCAr95a384AAAA"
+  },
+  "riders-forest-trail": {
+    "w": 1290,
+    "h": 1706,
+    "ratio": 1.322,
+    "widths": [
+      480,
+      828,
+      1280,
+      1290
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Two riders on a quad on a forest dirt trail",
+    "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBQCdASoYACAAPu1qrU4ppiSiMAgBMB2JQBdl+BAnid5puUN7Lq3zN4oYtcO0ckimh+AA/luz9e7+LJ9/Pyv/HZw7ZqXQYl8bsF4uW3sOlWya0+T665y3miSl6F6rT2E+ayY3EzSmJwgD6GP3QbcPuwZHvuqTnliCSIbLqaSz0AAA"
+  },
+  "convoy-wide": {
+    "w": 3024,
+    "h": 2315,
+    "ratio": 0.766,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Three riders on quads on the dirt road beneath the mountains",
+    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoYABIAPtVWoU2oJKMiN+gBABqJYwC2yCbawggRF6JAAbiW8AD9IPY4CLnTT9OeW9PbiLRypBj3AGfQLUyYKBdniu4GIPGTbPPDGU+Gpok73uXb2azBaPkAAAA="
+  },
+  "quad-gorge-crop": {
+    "w": 2079,
+    "h": 1839,
+    "ratio": 0.885,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Quad on a gravel road above the Bovilla gorge",
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBQCdASoYABUAPu1or1AppaSiqAqpMB2JZwDIXA3ezie8HN/MZDI2Fc4IstwChPAAAP7fXJzoy4brLnkbnPYTG+i0lyYm9xTrMEXktEeSMjA4MLhVvJj97GQheeBDHD4IAAAA"
+  },
+  "quads-flags-crop": {
+    "w": 2275,
+    "h": 2706,
+    "ratio": 1.189,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Quads with flags at the reservoir viewpoint",
+    "lqip": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwBQCdASoYAB0APu1crU2ppKSiMBgMATAdiWIAqSdkAR5z+1OM8QvGCTrg1mNh7yMNzbMvQQAA/c9WRzCa7zCJlDO4u4UC9tgB3hlNIuinu3Mijuk6cWDvDQZ3dYU5Wqe5SDc+e5q2U2sFCo97lfbT2KLPFY5ihmOs0yBtz5uAGpRpC99tM5kAFpIAAA=="
+  },
+  "reservoir-aerial": {
+    "w": 800,
+    "h": 600,
+    "ratio": 0.75,
+    "widths": [
+      480,
+      800
+    ],
+    "jpg": [
+      480,
+      800
+    ],
+    "alt": "Aerial view of the turquoise Bovilla Reservoir between green hills",
+    "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBQCdASoYABIAPu1qrE8ppiQiMBgIATAdiWIAnTLaQals7nHojLWmUiJFyg1R7+sPQAD6jMYtc7j8CvFPIooaMw/yPd7RwvunOfYcWPlY7s/OLPPLNFtRi/GrbTKX3xA/q5bH7Ep8XjK3rHnZGg7LHCoL0I1ZW6Fe6GkKegAAAA=="
+  },
+  "reservoir-gorge": {
+    "w": 1200,
+    "h": 786,
+    "ratio": 0.655,
+    "widths": [
+      480,
+      828,
+      1200
+    ],
+    "jpg": [
+      480,
+      828,
+      1200
+    ],
+    "alt": "The Bovilla Reservoir beneath a steep limestone cliff",
+    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoMYPX9AzlgaTMoBGGL68hAA/dH+jQCp7y0pG6Lbbf69x6M8+FX8aQ95MI7ClkWADHpDUhYwzZbpSTIhgoIyWW2Danqd+1AAAAA="
+  },
+  "trail-group-stock": {
+    "w": 1600,
+    "h": 900,
+    "ratio": 0.563,
+    "widths": [
+      480,
+      828,
+      1280,
+      1600
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Group of riders on a dirt trail",
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoYAA0APu1Ct1apoqakGAEwHYlkAJ0ygAK2eTEEJ92XdCAA/tObSkHaVH9Twt7aLn7ZInW4yL7devpkIE1Ce0Nf/uv8jNQTUTG58KjEysx8iiu77AA="
+  },
+  "coastal-convoy-stock": {
+    "w": 1920,
+    "h": 1280,
+    "ratio": 0.667,
+    "widths": [
+      480,
+      828,
+      1280,
+      1920
+    ],
+    "jpg": [
+      480,
+      828,
+      1280
+    ],
+    "alt": "Line of quads on a coastal road",
+    "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JaACdMoAKRcwn0IsWO1gAAP79NVYWNZixXVHppQexBTaCsKaAFy9KqiDStONtCUXy/lQnuQxL60GoPs5PlVIOho894UFcYndHlF7NGy5zke5iZ5pgvJY2iAA="
+  },
+  "coastal-riders-stock": {
+    "w": 500,
+    "h": 333,
+    "ratio": 0.666,
+    "widths": [
+      480,
+      500
+    ],
+    "jpg": [
+      480,
+      500
+    ],
+    "alt": "Riders cheering on quads on a sunny road",
+    "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoYABAALrV2u12jqampiYC0SxgE6ZQZtoSY6i1QE50HhOX9AAD+9PxKsO4Tm0HE0FKYM3MCe3DXoi5JACOuGUCSLSH3CW64tee4LAJx0v+Q6i7psAA="
+  },
+  "quad-orange-studio": {
+    "w": 350,
+    "h": 350,
+    "widths": [
+      350
+    ],
+    "graphic": true
+  },
+  "quad-white-studio": {
+    "w": 549,
+    "h": 400,
+    "widths": [
+      549
+    ],
+    "graphic": true
+  },
+  "quad-illustration": {
+    "w": 512,
+    "h": 512,
+    "widths": [
+      256,
+      512
+    ],
+    "graphic": true
+  },
+  "ca-webservices-logo": {
+    "w": 500,
+    "h": 500,
+    "widths": [
+      128,
+      256
+    ],
+    "graphic": true
+  }
+}
