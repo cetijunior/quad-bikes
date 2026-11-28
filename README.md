@@ -3,6 +3,16 @@
 Website for Moto Rent Bovilla: guided ATV / quad tours at the Bovilla Reservoir, Albania.
 Every booking and question goes to WhatsApp (+355 68 577 6981). There is no backend.
 
+**Live:** https://motorent-bovilla.la-pergola-tirana.workers.dev
+Designed and built by **cplusplusj**.
+
+![Home hero](docs/screenshots/home-hero.jpg)
+
+| Tours & prices | Booking via WhatsApp |
+|---|---|
+| ![Rides](docs/screenshots/home-rides.jpg) | ![Booking form](docs/screenshots/booking-form.jpg) |
+| ![Tour detail](docs/screenshots/tours.jpg) | <img src="docs/screenshots/mobile-home.jpg" alt="Mobile" width="260" /> |
+
 ## Stack
 
 1. React 19 + React Router 7, built with Vite.
